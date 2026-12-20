@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "One row per completed, valid order with its successful payment. Excludes pending and returned orders, negative amounts, orders without a known customer, and orders placed before the customer signed up."
+    columns:
+      - name: order_id
+        description: "Primary key. One row per order."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Customer who placed the order. Always exists in dim_customers."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: order_date
+        description: "Date the order was placed."
+      - name: order_amount
+        description: "Order amount from the orders table."
+      - name: payment_method
+        description: "Method of the successful payment: cash, credit_card, debit_card, instapay or vodafone_cash."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['cash', 'credit_card', 'debit_card', 'instapay', 'vodafone_cash']
+      - name: paid_amount
+        description: "Amount of the successful payment. Equals order_amount."
+        data_tests:
+          - not_null
+
+  - name: dim_customers
+    description: "One row per customer with order metrics. Customers without valid orders are kept with total_orders = 0 and lifetime_value = 0."
+    columns:
+      - name: customer_id
+        description: "Primary key. One row per customer."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_name
+        description: "Customer full name."
+      - name: email
+        description: "Lower-case email. NULL when the source value was empty."
+      - name: city
+        description: "Lower-case city name."
+      - name: signup_date
+        description: "Date the customer signed up."
+      - name: total_orders
+        description: "Number of valid completed orders."
+        data_tests:
+          - not_null
+      - name: lifetime_value
+        description: "Total paid amount across valid completed orders."
+        data_tests:
+          - not_null
+      - name: first_order_date
+        description: "Date of the first valid order. NULL if the customer has no orders."
+      - name: last_order_date
+        description: "Date of the last valid order. NULL if the customer has no orders."

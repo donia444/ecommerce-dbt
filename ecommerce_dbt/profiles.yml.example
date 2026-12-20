@@ -1,0 +1,12 @@
+ecommerce_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5433
+      user: YOUR_DB_USER
+      password: YOUR_DB_PASSWORD
+      dbname: ecommerce
+      schema: analytics
+      threads: 4
