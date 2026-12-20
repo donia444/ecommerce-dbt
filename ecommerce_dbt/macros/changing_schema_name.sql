@@ -1,8 +1,8 @@
---to change the name of the schema 
+{# Use the custom schema name exactly as written (staging, marts) instead of <target>_<custom> #}
 {% macro generate_schema_name(custom_schema_name, node) -%}
-    {%- if custome_schema is none -%}
-        {{target.schema}}
+    {%- if custom_schema_name is none -%}
+        {{ target.schema }}
     {%- else -%}
-        {{custom_schema_name | trim}}
-    {%- endif -%}        
+        {{ custom_schema_name | trim }}
+    {%- endif -%}
 {%- endmacro %}

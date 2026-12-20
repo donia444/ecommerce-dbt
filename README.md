@@ -32,7 +32,7 @@ raw (text) -> staging (views) -> marts (tables)
    ```bash
    python scripts/load_raw.py
    ```
-   Source file: `data/ecommerce_raw_data.xlsx`. Expected rows: 515 customers, 2,030 orders, 2,178 payments.
+   Source file: `data/raw/ecommerce_raw_data.xlsx`. Expected rows: 515 customers, 2,030 orders, 2,178 payments.
 
 4. **Configure dbt and run the pipeline**
    ```bash
