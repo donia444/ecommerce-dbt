@@ -2,42 +2,53 @@ version: 2
 
 models:
   - name: stg_customers
+    description: "Customers from raw_customers: exact duplicates removed, one date format, lower-case city and email."
     columns:
       - name: customer_id
+        description: "Unique customer identifier."
         data_tests:
           - unique
           - not_null
       - name: signup_date
+        description: "Signup date parsed to a real date from two source formats."
         data_tests:
           - not_null
       - name: city
+        description: "City name in lower case."
         data_tests:
           - accepted_values:
               arguments:
                 values: ['alexandria', 'aswan', 'cairo', 'giza', 'ismailia', 'luxor', 'mansoura', 'port said', 'suez', 'tanta']
 
   - name: stg_orders
+    description: "Orders from raw_orders: exact duplicates removed, dates and amounts typed. No business rows are removed here."
     columns:
       - name: order_id
+        description: "Unique order identifier."
         data_tests:
           - unique
           - not_null
       - name: order_date
+        description: "Order date parsed to a real date from two source formats."
         data_tests:
           - not_null
       - name: status
+        description: "Order status in lower case: completed, pending or returned."
         data_tests:
           - accepted_values:
               arguments:
                 values: ['completed', 'pending', 'returned']
 
   - name: stg_payments
+    description: "Payments from raw_payments with standardized method and status. An order can have several payments (failed attempts)."
     columns:
       - name: payment_id
+        description: "Unique payment identifier."
         data_tests:
           - unique
           - not_null
       - name: order_id
+        description: "Order this payment belongs to."
         data_tests:
           - not_null
           - relationships:
@@ -45,11 +56,13 @@ models:
                 to: ref('stg_orders')
                 field: order_id
       - name: status
+        description: "Payment status: success or failed."
         data_tests:
           - accepted_values:
               arguments:
                 values: ['success', 'failed']
       - name: payment_method
+        description: "Payment method in lower case."
         data_tests:
           - accepted_values:
               arguments:
